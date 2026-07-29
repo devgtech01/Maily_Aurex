@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 
 const ContactSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
   const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -28,27 +27,33 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contato" className="py-24 lg:py-32" ref={ref}>
+    <section id="contato" className="py-24 lg:py-32">
       <div className="container mx-auto px-6 lg:px-12 max-w-2xl">
-        <h2
-          className={`font-heading text-3xl md:text-4xl font-bold text-center mb-4 transition-all duration-700 ${
-            isVisible ? "animate-fade-in-up" : "opacity-0"
-          }`}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="font-heading text-3xl md:text-4xl font-bold text-center mb-4"
         >
           <span className="text-gold-gradient">Entre em Contato</span>
-        </h2>
-        <p
-          className={`text-muted-foreground text-center mb-12 transition-all duration-700 delay-100 ${
-            isVisible ? "animate-fade-in-up" : "opacity-0"
-          }`}
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="text-muted-foreground text-center mb-12"
         >
           Pronta para transformar seus resultados? Vamos conversar.
-        </p>
-        <form
+        </motion.p>
+        <motion.form
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.2 }}
           onSubmit={handleSubmit}
-          className={`space-y-6 transition-all duration-700 delay-200 ${
-            isVisible ? "animate-fade-in-up" : "opacity-0"
-          }`}
+          className="space-y-6"
         >
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">Nome Completo</label>
@@ -88,10 +93,12 @@ const ContactSection = () => {
             />
             {errors.message && <p className="text-destructive text-sm mt-1">{errors.message}</p>}
           </div>
-          <Button variant="hero" size="lg" type="submit" className="w-full text-base py-6">
-            ENVIAR
-          </Button>
-        </form>
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <Button variant="hero" size="lg" type="submit" className="w-full text-base py-6 shadow-lg hover:shadow-gold-glow transition-all">
+              ENVIAR
+            </Button>
+          </motion.div>
+        </motion.form>
       </div>
     </section>
   );

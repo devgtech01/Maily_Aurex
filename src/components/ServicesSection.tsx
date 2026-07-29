@@ -1,28 +1,24 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { motion } from "framer-motion";
 import ServiceCard from "./ServiceCard";
 
 const ServicesSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
-
   return (
-    <section id="servicos" className="py-24 lg:py-32" ref={ref}>
+    <section id="servicos" className="py-24 lg:py-32">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="text-center mb-16">
-          <h2
-            className={`font-heading text-3xl md:text-4xl font-bold mb-4 transition-all duration-700 ${
-              isVisible ? "animate-fade-in-up" : "opacity-0"
-            }`}
-          >
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             <span className="text-gold-gradient">Nossos Serviços</span>
           </h2>
-          <p
-            className={`text-muted-foreground text-lg max-w-2xl mx-auto transition-all duration-700 delay-100 ${
-              isVisible ? "animate-fade-in-up" : "opacity-0"
-            }`}
-          >
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Soluções completas para impulsionar sua presença digital e seus resultados.
           </p>
-        </div>
+        </motion.div>
         <div className="grid md:grid-cols-3 gap-8">
           <ServiceCard
             icon={
@@ -33,8 +29,7 @@ const ServicesSection = () => {
             }
             title="Consultoria"
             description="Análise completa do seu negócio com plano de ação estratégico personalizado para alcançar seus objetivos de crescimento."
-            delay="delay-100"
-            isVisible={isVisible}
+            index={0}
           />
           <ServiceCard
             icon={
@@ -45,8 +40,7 @@ const ServicesSection = () => {
             }
             title="Gestão de Redes Sociais"
             description="Criação de conteúdo estratégico, gestão completa das suas redes sociais e engajamento com seu público-alvo."
-            delay="delay-200"
-            isVisible={isVisible}
+            index={1}
           />
           <ServiceCard
             icon={
@@ -58,8 +52,7 @@ const ServicesSection = () => {
             }
             title="Anúncios Online"
             description="Campanhas de alto desempenho no Google Ads, Facebook Ads e Instagram Ads com foco em ROI e conversão."
-            delay="delay-300"
-            isVisible={isVisible}
+            index={2}
           />
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { motion } from "framer-motion";
 
 const testimonials = [
   {
@@ -19,26 +19,28 @@ const testimonials = [
 ];
 
 const TestimonialsSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
-
   return (
-    <section id="depoimentos" className="py-24 lg:py-32 geometric-bg" ref={ref}>
+    <section id="depoimentos" className="py-24 lg:py-32 geometric-bg">
       <div className="container mx-auto px-6 lg:px-12">
-        <h2
-          className={`font-heading text-3xl md:text-4xl font-bold text-center mb-16 transition-all duration-700 ${
-            isVisible ? "animate-fade-in-up" : "opacity-0"
-          }`}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="font-heading text-3xl md:text-4xl font-bold text-center mb-16"
         >
           <span className="text-gold-gradient">Depoimentos</span>
-        </h2>
+        </motion.h2>
         <div className="grid md:grid-cols-3 gap-8">
           {testimonials.map((t, i) => (
-            <div
+            <motion.div
               key={t.name}
-              className={`glass-card rounded-xl p-8 transition-all duration-500 hover:-translate-y-1 group ${
-                isVisible ? "animate-fade-in-up" : "opacity-0"
-              }`}
-              style={{ animationDelay: `${(i + 1) * 150}ms` }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              whileHover={{ y: -8, scale: 1.02 }}
+              className="glass-card rounded-xl p-8 group cursor-default"
             >
               <span className="text-gold text-5xl font-heading leading-none block mb-4">"</span>
               <p className="text-foreground leading-relaxed mb-6 italic">{t.quote}</p>
@@ -48,7 +50,7 @@ const TestimonialsSection = () => {
                 </p>
                 <p className="text-muted-foreground text-sm">{t.role}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
